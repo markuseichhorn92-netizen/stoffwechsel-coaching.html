@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stoffwechsel-Coaching | Fit-Inn Trier</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --fi-bg: #0a0a0a;
+    --fi-card: #141414;
+    --fi-card-2: #1c1c1c;
+    --fi-border: #2a2a2a;
+    --fi-text: #ffffff;
+    --fi-text-muted: #b0b0b0;
+    --fi-accent: #e63946;
+    --fi-accent-hover: #c92a36;
+    --fi-gold: #f4c430;
+    --fi-radius: 16px;
+    --fi-radius-sm: 10px;
+    --fi-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--fi-bg);
+    color: var(--fi-text);
+    line-height: 1.55;
+    padding: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .fi-product-wrap {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  /* HERO */
+  .fi-hero {
+    background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+    border: 1px solid var(--fi-border);
+    border-radius: var(--fi-radius);
+    padding: 28px 22px;
+    text-align: center;
+    margin-bottom: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .fi-hero::before {
+    content: "";
+    position: absolute;
+    top: -50%; right: -30%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(230,57,70,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .fi-badge {
+    display: inline-block;
+    background: var(--fi-accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .fi-hero h1 {
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .fi-hero p {
+    color: var(--fi-text-muted);
+    font-size: 15px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* CARD */
+  .fi-card {
+    background: var(--fi-card);
+    border: 1px solid var(--fi-border);
+    border-radius: var(--fi-radius);
+    padding: 24px 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--fi-shadow);
+  }
+  .fi-card-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .fi-card-title::before {
+    content: "";
+    width: 4px;
+    height: 22px;
+    background: var(--fi-accent);
+    border-radius: 2px;
+  }
+
+  /* LIST mit Custom Checkmarks */
+  .fi-list { list-style: none; }
+  .fi-list li {
+    position: relative;
+    padding: 12px 0 12px 38px;
+    border-bottom: 1px solid var(--fi-border);
+    font-size: 15px;
+    color: #e8e8e8;
+  }
+  .fi-list li:last-child { border-bottom: none; }
+  .fi-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 14px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--fi-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .fi-list li::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 19px;
+    width: 8px;
+    height: 4px;
+    border-left: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    transform: rotate(-45deg);
+  }
+
+  /* BONUS BOX */
+  .fi-bonus {
+    background: linear-gradient(135deg, rgba(244,196,48,0.12), rgba(244,196,48,0.04));
+    border: 1px solid rgba(244,196,48,0.35);
+    border-radius: var(--fi-radius);
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .fi-bonus-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+  .fi-bonus-content { flex: 1; }
+  .fi-bonus-label {
+    color: var(--fi-gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .fi-bonus-text {
+    font-size: 15px;
+    color: #fff;
+    font-weight: 500;
+  }
+
+  /* PREIS BOX */
+  .fi-price-box {
+    background: linear-gradient(135deg, var(--fi-accent) 0%, #b32530 100%);
+    border-radius: var(--fi-radius);
+    padding: 28px 22px;
+    text-align: center;
+    margin-bottom: 18px;
+    box-shadow: 0 15px 40px rgba(230,57,70,0.25);
+  }
+  .fi-price-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.9;
+    margin-bottom: 12px;
+  }
+  .fi-price-main {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .fi-price-amount {
+    font-size: 52px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1;
+  }
+  .fi-price-currency { font-size: 26px; font-weight: 700; }
+  .fi-price-period {
+    font-size: 15px;
+    opacity: 0.95;
+    margin-bottom: 14px;
+  }
+  .fi-price-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.2);
+    margin: 16px 0;
+  }
+  .fi-price-follow {
+    font-size: 14px;
+    opacity: 0.95;
+  }
+  .fi-price-follow strong { font-weight: 700; }
+
+  /* CTA BUTTON */
+  .fi-cta {
+    display: block;
+    width: 100%;
+    background: #fff;
+    color: var(--fi-accent);
+    text-decoration: none;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 800;
+    padding: 18px 24px;
+    border-radius: var(--fi-radius-sm);
+    letter-spacing: 0.3px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  }
+  .fi-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.4);
+  }
+  .fi-cta-arrow {
+    display: inline-block;
+    margin-left: 6px;
+    transition: transform 0.2s ease;
+  }
+  .fi-cta:hover .fi-cta-arrow { transform: translateX(4px); }
+
+  .fi-footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--fi-text-muted);
+    margin-top: 16px;
+  }
+
+  /* Desktop tweaks */
+  @media (min-width: 600px) {
+    body { padding: 24px; }
+    .fi-hero { padding: 40px 32px; }
+    .fi-hero h1 { font-size: 34px; }
+    .fi-card { padding: 28px 26px; }
+    .fi-price-amount { font-size: 64px; }
+  }
+</style>
+</head>
+<body>
+<div class="fi-product-wrap">
+
+  <a href="https://www.mysports.com/studio/Zml0LWlubi10cmllcjoxMjEwMDA1NDYw/appointment/1216318020" target="_blank" rel="noopener" style="text-decoration:none; color:inherit;">
+    <div class="fi-hero">
+      <span class="fi-badge">3 Monate Premium</span>
+      <h1>Stoffwechsel-Coaching</h1>
+      <p>Ernährung, Training & Stoffwechsel – wissenschaftlich analysiert und persönlich auf dich abgestimmt.</p>
+    </div>
+  </a>
+
+  <div class="fi-card">
+    <div class="fi-card-title">Das ist drin</div>
+    <ul class="fi-list">
+      <li>Ernährungs- & Bewegungs-Stoffwechselanalyse</li>
+      <li>Analyse deiner Werte: kcal-Bedarf, Fettstoffwechselaktivität, Fettverbrennungspuls, VO2max, Regeneration u.v.m.</li>
+      <li>Ergebnisbesprechung & Beratungsgespräch</li>
+      <li>Gemeinsame Zielsetzung</li>
+      <li>3 Monate Coaching per Mail oder In-App-Chat</li>
+      <li>Ausdauertrainingsplanung</li>
+      <li>Ernährungsplanung in unserer App</li>
+      <li>Erneute Stoffwechselanalyse nach 12 Wochen (Vorher-Nachher-Vergleich)</li>
+    </ul>
+  </div>
+
+  <div class="fi-bonus">
+    <div class="fi-bonus-icon">🎁</div>
+    <div class="fi-bonus-content">
+      <div class="fi-bonus-label">Dein Bonus</div>
+      <div class="fi-bonus-text">Polar Herzfrequenzgurt H9 gratis zur ersten Messung</div>
+    </div>
+  </div>
+
+  <div class="fi-price-box">
+    <div class="fi-price-label">Unser Angebot</div>
+    <div class="fi-price-main">
+      <span class="fi-price-amount">199</span>
+      <span class="fi-price-currency">€</span>
+    </div>
+    <div class="fi-price-period">für 3 Monate Coaching</div>
+    <div class="fi-price-divider"></div>
+    <div class="fi-price-follow">Folgecoaching <strong>nur 99 €</strong></div>
+  </div>
+
+  <a href="https://www.mysports.com/studio/Zml0LWlubi10cmllcjoxMjEwMDA1NDYw/appointment/1216318020" target="_blank" rel="noopener" class="fi-cta">
+    Jetzt Termin sichern <span class="fi-cta-arrow">→</span>
+  </a>
+
+  <div class="fi-footer-note">Termin online buchen · Fit-Inn Trier</div>
+
+</div>
+</body>
+</html>
